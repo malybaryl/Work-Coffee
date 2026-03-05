@@ -130,9 +130,9 @@ docker compose exec web flask db upgrade
 
     .
     ├── screenshots             # Screenshots of the project
-    │   ├── Screenshot_0.png   # Home page
-    │   ├── Screenshot_1.png   # Cafeteria details
-    │   └── Screenshot_2.png   # Add new cafeteria
+    │   ├── Screenshot_0.png    # Home page
+    │   ├── Screenshot_1.png    # Cafeteria details
+    │   └── Screenshot_2.png    # Add new cafeteria
     ├── scripts                 # Contains python scripts
     │   ├── Cafeterias.py       # Cafeterias Table class
     │   └── extentions.py       # Data used across other scripts
