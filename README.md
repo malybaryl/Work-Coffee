@@ -100,10 +100,8 @@ chmod +x run.sh
 4.  Access the application
 
 ```{=html}
-<!-- -->
-```
-
     The API will be available at http://localhost:8000.
+```
 
 ---
 
