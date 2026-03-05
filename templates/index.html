@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work & Coffee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2c1e16;
+        --accent: #d4a373;
+        --bg: #faedcd;
+        --card-bg: #fefae0;
+        --text: #333333;
+        --text-light: #666666;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .hero {
+        position: relative;
+        height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background-image:
+          linear-gradient(rgba(44, 30, 22, 0.7), rgba(44, 30, 22, 0.4)),
+          url("https://cdn.pixabay.com/photo/2016/08/10/06/48/coffee-1582555_1280.jpg");
+        background-size: cover;
+        background-position: center;
+        color: #ffffff;
+        padding: 0 20px;
+      }
+
+      .hero-content h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-content p {
+        font-family: "Lora", serif;
+        font-size: 1.5rem;
+        font-weight: 300;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: -50px auto 50px auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .cafe-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+      }
+
+      .cafe-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cafe-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .cafe-card:hover .card-img {
+        transform: scale(1.05);
+      }
+
+      .img-wrapper {
+        overflow: hidden;
+      }
+
+      .card-content {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .card-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+
+      .card-desc {
+        font-size: 0.95rem;
+        color: var(--text-light);
+        margin-bottom: 20px;
+        flex-grow: 1;
+      }
+
+      .tags {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        background-color: var(--accent);
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .tag.wifi {
+        background-color: var(--primary);
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        padding-top: 20px;
+      }
+
+      .speed {
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .speed span {
+        color: #4caf50;
+      }
+
+      .btn {
+        background: transparent;
+        border: 2px solid var(--accent);
+        color: var(--accent);
+        padding: 8px 20px;
+        border-radius: 8px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+        .hero-content p {
+          font-size: 1.2rem;
+        }
+        .container {
+          margin-top: -30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Work & Coffee</h1>
+        <p>
+          A list of the most beautiful cafes with a perfect atmosphere, great
+          coffee, and reliable Wi-Fi for remote work.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="cafe-grid">
+        {% for cafe in cafeterias %}
+        <div class="cafe-card">
+          <div class="img-wrapper">
+            <img
+              src="{{ cafe.image if cafe.image else 'https://cdn.pixabay.com/photo/2016/08/10/06/48/coffee-1582555_1280.jpg' }}"
+              alt="{{ cafe.name }}"
+              class="card-img"
+            />
+          </div>
+          <div class="card-content">
+            <div class="tags">
+              {% if cafe.tags %} {% for tag in cafe.tags.split(',') %}
+              <span class="tag">{{ tag.strip() }}</span>
+              {% endfor %} {% endif %} {% if cafe.wifi_speed %}
+              <span class="tag wifi">Wi-Fi</span>
+              {% endif %}
+            </div>
+
+            <h2 class="card-title">{{ cafe.name }}</h2>
+            <p class="card-desc">
+              {{ cafe.description[:150] }}{% if cafe.description|length > 150
+              %}...{% endif %}
+            </p>
+
+            <div class="card-footer">
+              <div class="speed">
+                {% if cafe.wifi_speed %} ↓{{ cafe.wifi_speed }} Mbps
+                <span>●</span> {% else %} Stable Wi-Fi <span>●</span>
+                {% endif %}
+              </div>
+              <a
+                href="{{ url_for('cafeteria_detail', cafe_id=cafe.id) }}"
+                class="btn"
+                >Details</a
+              >
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+
+    <div>
+      <h2 style="text-align: center; margin-bottom: 20px">
+        Add Your Favorite Cafeteria
+      </h2>
+      <div style="display: flex; justify-content: center">
+        <a href="{{ url_for('add_cafeteria') }}" class="btn"
+          >Add New Cafeteria</a
+        >
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Work & Coffee. Created for productivity lovers.</p>
+    </footer>
+  </body>
+</html>

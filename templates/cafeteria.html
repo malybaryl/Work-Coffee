@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ cafe.name }}</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2c1e16;
+        --accent: #d4a373;
+        --bg: #faedcd;
+        --card-bg: #fefae0;
+        --text: #333333;
+        --text-light: #666666;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .details-hero {
+        position: relative;
+        height: 50vh;
+        background-image:
+          linear-gradient(rgba(44, 30, 22, 0.4), rgba(44, 30, 22, 0.6)),
+          url("{{ cafe.image if cafe.image else 'https://cdn.pixabay.com/photo/2016/08/10/06/48/coffee-1582555_1280.jpg' }}");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: flex-end;
+        padding-bottom: 50px;
+      }
+
+      .hero-title-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        padding: 0 20px;
+        color: #fff;
+      }
+
+      .hero-title-container h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 3.5rem;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .content-wrapper {
+        max-width: 900px;
+        margin: -40px auto 60px auto;
+        background: var(--card-bg);
+        padding: 50px;
+        border-radius: 20px;
+        position: relative;
+        z-index: 10;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .back-btn {
+        display: inline-block;
+        margin-bottom: 25px;
+        text-decoration: none;
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: 0.3s;
+      }
+
+      .back-btn:hover {
+        transform: translateX(-5px);
+      }
+
+      .info-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+      }
+
+      .address {
+        font-family: "Lora", serif;
+        font-style: italic;
+        color: var(--text-light);
+        font-size: 1.1rem;
+      }
+
+      .wifi-badge {
+        background: var(--primary);
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .wifi-badge span {
+        color: #4caf50;
+      }
+
+      .description {
+        font-size: 1.1rem;
+        color: var(--text);
+        margin-bottom: 40px;
+        white-space: pre-line;
+      }
+
+      .tags-container {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .tag {
+        background: var(--accent);
+        color: white;
+        padding: 8px 18px;
+        border-radius: 25px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      footer {
+        text-align: center;
+        padding-bottom: 40px;
+        color: var(--text-light);
+      }
+
+      @media (max-width: 768px) {
+        .hero-title-container h1 {
+          font-size: 2.2rem;
+        }
+        .content-wrapper {
+          padding: 30px;
+          margin-top: -20px;
+          width: 95%;
+        }
+        .info-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="details-hero">
+      <div class="hero-title-container">
+        <h1>{{ cafe.name }}</h1>
+      </div>
+    </section>
+
+    <main class="content-wrapper">
+      <a href="{{ url_for('index') }}" class="back-btn">← Back to discovery</a>
+
+      <div class="info-header">
+        <div class="address">
+          <p>{{ cafe.address }}</p>
+        </div>
+        {% if cafe.wifi_speed %}
+        <div class="wifi-badge">
+          ↓ {{ cafe.wifi_speed }} Mbps <span>●</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="description">{{ cafe.description }}</div>
+
+      <div class="tags-container">
+        {% if cafe.tags %} {% for tag in cafe.tags.split(',') %}
+        <span class="tag">{{ tag.strip() }}</span>
+        {% endfor %} {% endif %}
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Work & Coffee. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Cafeteria | Work & Coffee</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2c1e16;
+        --accent: #d4a373;
+        --bg: #faedcd;
+        --card-bg: #fefae0;
+        --text: #333333;
+        --input-border: #ccd5ae;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .form-container {
+        background: var(--card-bg);
+        width: 100%;
+        max-width: 600px;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        color: var(--primary);
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        color: var(--primary);
+      }
+
+      input[type="text"],
+      input[type="number"],
+      textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid var(--input-border);
+        border-radius: 10px;
+        background: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+        outline: none;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: var(--accent);
+      }
+
+      textarea {
+        height: 120px;
+        resize: vertical;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .btn-submit {
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+        margin-top: 10px;
+      }
+
+      .btn-submit:hover {
+        background: #453227;
+        transform: translateY(-2px);
+      }
+
+      .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+        .form-container {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h1>Add New Cafeteria</h1>
+
+      <form action="{{ url_for('add_cafeteria') }}" method="POST">
+        <div class="form-group">
+          <label for="name">Cafeteria Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="e.g. The Daily Roast"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input
+            type="text"
+            id="address"
+            name="address"
+            placeholder="123 Coffee St, New York"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Describe the atmosphere, seating, and vibes..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="tags">Tags (comma separated)</label>
+          <input
+            type="text"
+            id="tags"
+            name="tags"
+            placeholder="Quiet, Specialty Coffee, Big Tables"
+          />
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="wifi_speed">Wi-Fi Speed (Mbps)</label>
+            <input
+              type="number"
+              id="wifi_speed"
+              name="wifi_speed"
+              placeholder="300"
+            />
+          </div>
+          <div class="form-group">
+            <label for="image">Image URL</label>
+            <input
+              type="text"
+              id="image"
+              name="image"
+              placeholder="https://..."
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Save Cafeteria</button>
+      </form>
+
+      <a href="{{ url_for('index') }}" class="back-link">← Back to List</a>
+    </div>
+  </body>
+</html>
